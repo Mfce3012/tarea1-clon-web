@@ -1,0 +1,241 @@
+/* Variables */
+:root {
+    --color-primario: #222;
+    --color-secundario: #4CAF50;
+    --gris: #f5f5f5;
+}
+
+/* Reset básico */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Layout principal */
+.contenedor {
+    width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+/* TOP CARDS */
+.top-cards {
+    grid-column: span 2;
+    display: flex;
+    gap: 20px;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+    aspect-ratio: 3 / 4;
+    border-radius: 12px;
+}
+
+.card h3,
+.card-meta {
+    position: absolute;
+    left: 15px;
+    color: white;
+}
+
+.card h3 {
+    bottom: 40px;
+    font-size: 18px;
+    max-width: 90%;
+}
+
+.card-meta {
+    bottom: 15px;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Etiquetas */
+.tag {
+    position: absolute;
+    bottom: 110px;
+    left: 15px;
+    background: blue;
+    color: white;
+    padding: 5px;
+    font-size: 12px;
+    z-index: 10;
+}
+
+.red { background: red; }
+.yellow { background: orange; }
+
+
+/* Tag de texto verde (sin fondo) */
+.tag-green-text {
+    position: static;
+    display: inline-block;
+    background: transparent;
+    color: #28a745;
+    border: none;
+    padding: 0;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* CONTENIDO */
+.main-post img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.main-post .tag {
+    position: static;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.autor {
+    color: gray;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.descripcion {
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.main-post .leer {
+    display: block;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #888;
+}
+
+.leer {
+    font-size: 12px;
+    color: gray;
+    text-decoration: none;
+}
+
+.leer:hover {
+    text-decoration: underline;
+}
+
+/* POSTS GRID */
+.posts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.posts img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.post-desc {
+    font-size: 13px;
+    color: #555;
+    margin: 5px 0 4px;
+    line-height: 1.4;
+}
+
+/* SIDEBAR */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Newsletter */
+.newsletter input {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.newsletter button {
+    width: 100%;
+    padding: 10px;
+    background: black;
+    color: white;
+    border: none;
+    box-sizing: border-box;
+}
+
+.newsletter-info {
+    font-size: 12px;
+    color: gray;
+    margin-bottom: 10px;
+}
+
+button:hover {
+    background: var(--color-secundario);
+}
+
+/* Categories */
+.cat-list {
+    list-style: none;
+    padding: 0;
+}
+
+.cat-list li {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+/* Demostración de especificidad en CSS:
+   
+   El selector ".card h3" tiene una especificidad MAYOR (2 puntos: 1 por clase + 1 por elemento)
+   comparado con el selector "h3" que tiene especificidad MENOR (1 punto: solo elemento).
+   
+   Resultado: Aunque el h3 { } está definido al final, los h3 dentro de .card
+   mantienen "color: white" porque la especificidad más alta siempre gana,
+   sin importar el orden en que aparecen en el código CSS (cascada).
+   
+   Esto demuestra que la ESPECIFICIDAD es más importante que el ORDEN. */
+h3 { color: var(--color-primario); }
+
+/* Recent Posts */
+.recent-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+}
+
+.recent-item img {
+    width: 110px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.recent-item p {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.recent-date {
+    font-size: 12px;
+    color: gray;
+}
