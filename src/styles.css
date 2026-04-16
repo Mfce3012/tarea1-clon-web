@@ -1,0 +1,187 @@
+/* Variables */
+:root {
+    --color-primario: #222;
+    --color-secundario: #4CAF50;
+    --gris: #f5f5f5;
+}
+
+/* Reset básico */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Layout principal */
+.contenedor {
+    width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+/* TOP CARDS */
+.top-cards {
+    grid-column: span 2;
+    display: flex;
+    gap: 20px;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+    aspect-ratio: 3 / 4; 
+    border-radius: 12px;
+}
+.card h3,
+.card-meta {
+    position: absolute;
+    left: 15px;
+    color: white;
+}
+
+.card h3 {
+    bottom: 40px;
+    font-size: 18px;
+    max-width: 90%;
+}
+
+.card-meta {
+    bottom: 15px;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* etiquetas */
+.tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: blue;
+    color: white;
+    padding: 5px;
+    font-size: 12px;
+}
+
+.red { background: red; }
+.yellow { background: orange; }
+
+/* CONTENIDO */
+.main-post img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.green {
+    background: #28a745;
+}
+
+.autor {
+    color: gray;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.descripcion {
+    color: #555;
+    line-height: 1.5;
+}
+
+.leer {
+    font-size: 12px;
+    color: gray;
+    text-decoration: none;
+}
+
+.leer:hover {
+    text-decoration: underline;
+}
+
+/* POSTS GRID */
+.posts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.posts img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+/* SIDEBAR */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Newsletter */
+.newsletter input {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 8px;
+}
+
+.newsletter button {
+    width: 100%;
+    padding: 10px;
+    background: black;
+    color: white;
+    border: none;
+}
+
+.newsletter-info {
+    font-size: 12px;
+    color: gray;
+    margin-bottom: 10px;
+}
+
+/* hover requerido */
+button:hover {
+    background: var(--color-secundario);
+}
+
+
+.cat-list {
+    list-style: none;
+    padding: 0;
+}
+
+.cat-list li {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+/* Cascada (explicación) */
+/* Este estilo sobrescribe el color por defecto del body */
+h3 {
+    color: var(--color-primario);
+}
+
+/* Recent */
+.recent-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.recent-item img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+}
