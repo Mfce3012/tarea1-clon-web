@@ -1,6 +1,6 @@
 # Tarea 1 - Réplica de Sitio Web
 
-**Autor:** María Félix Cabezas Espinoza
+**Estudiante:** María Félix Cabezas Espinoza
 
 
 ## Concepto CSS Explicado: Especificidad vs Cascada
