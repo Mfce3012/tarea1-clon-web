@@ -34,9 +34,10 @@ h1, h2, h3, h4 {
     position: relative;
     overflow: hidden;
     flex: 1;
-    aspect-ratio: 3 / 4; 
+    aspect-ratio: 3 / 4;
     border-radius: 12px;
 }
+
 .card h3,
 .card-meta {
     position: absolute;
@@ -62,19 +63,33 @@ h1, h2, h3, h4 {
     object-fit: cover;
 }
 
-/* etiquetas */
+/* Etiquetas */
 .tag {
     position: absolute;
-    top: 10px;
-    left: 10px;
+    bottom: 110px;
+    left: 15px;
     background: blue;
     color: white;
     padding: 5px;
     font-size: 12px;
+    z-index: 10;
 }
 
 .red { background: red; }
 .yellow { background: orange; }
+
+
+/* Tag de texto verde (sin fondo) */
+.tag-green-text {
+    position: static;
+    display: inline-block;
+    background: transparent;
+    color: #28a745;
+    border: none;
+    padding: 0;
+    font-size: 12px;
+    margin-top: 10px;
+}
 
 /* CONTENIDO */
 .main-post img {
@@ -84,8 +99,10 @@ h1, h2, h3, h4 {
     border-radius: 10px;
 }
 
-.green {
-    background: #28a745;
+.main-post .tag {
+    position: static;
+    display: inline-block;
+    margin-top: 10px;
 }
 
 .autor {
@@ -97,6 +114,14 @@ h1, h2, h3, h4 {
 .descripcion {
     color: #555;
     line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.main-post .leer {
+    display: block;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #888;
 }
 
 .leer {
@@ -118,8 +143,16 @@ h1, h2, h3, h4 {
 
 .posts img {
     width: 100%;
-    height: 140px;
+    height: 200px;
     object-fit: cover;
+    border-radius: 10px;
+}
+
+.post-desc {
+    font-size: 13px;
+    color: #555;
+    margin: 5px 0 4px;
+    line-height: 1.4;
 }
 
 /* SIDEBAR */
@@ -134,6 +167,7 @@ h1, h2, h3, h4 {
     width: 100%;
     margin-bottom: 10px;
     padding: 8px;
+    box-sizing: border-box;
 }
 
 .newsletter button {
@@ -142,6 +176,7 @@ h1, h2, h3, h4 {
     background: black;
     color: white;
     border: none;
+    box-sizing: border-box;
 }
 
 .newsletter-info {
@@ -150,12 +185,11 @@ h1, h2, h3, h4 {
     margin-bottom: 10px;
 }
 
-/* hover requerido */
 button:hover {
     background: var(--color-secundario);
 }
 
-
+/* Categories */
 .cat-list {
     list-style: none;
     padding: 0;
@@ -167,21 +201,41 @@ button:hover {
     margin-bottom: 8px;
 }
 
-/* Cascada (explicación) */
-/* Este estilo sobrescribe el color por defecto del body */
-h3 {
-    color: var(--color-primario);
-}
+/* Demostración de especificidad en CSS:
+   
+   El selector ".card h3" tiene una especificidad MAYOR (2 puntos: 1 por clase + 1 por elemento)
+   comparado con el selector "h3" que tiene especificidad MENOR (1 punto: solo elemento).
+   
+   Resultado: Aunque el h3 { } está definido al final, los h3 dentro de .card
+   mantienen "color: white" porque la especificidad más alta siempre gana,
+   sin importar el orden en que aparecen en el código CSS (cascada).
+   
+   Esto demuestra que la ESPECIFICIDAD es más importante que el ORDEN. */
+h3 { color: var(--color-primario); }
 
-/* Recent */
+/* Recent Posts */
 .recent-item {
     display: flex;
     gap: 10px;
     margin-bottom: 10px;
+    align-items: flex-start;
 }
 
 .recent-item img {
-    width: 50px;
-    height: 50px;
+    width: 110px;
+    height: 80px;
     object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.recent-item p {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.recent-date {
+    font-size: 12px;
+    color: gray;
 }
